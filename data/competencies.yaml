@@ -1,0 +1,375 @@
+scale:
+- score: 0
+  label: First Time Knowledge
+- score: 1
+  label: Have Limited Knowledge
+- score: 2
+  label: Have Some Experience
+- score: 3
+  label: Use Regularly
+- score: 4
+  label: Can Teach Subject
+tiers:
+- id: tier0
+  name: Planning a Successful Launch
+  tier: 0
+  categories:
+  - name: Discovery & Concept Validation
+    sub_competencies:
+    - name: Developing a Business Research Plan
+      skills:
+      - Define Research Hypotheses & Target ICP Parameters
+      - Execute Primary Field Discovery (Customer & Industry Interviews)
+      - Conduct Secondary Market Sizing & Competitive Whitespace Mapping
+      - Test Pricing Sensitivity & Value-Based Elasticity
+      - Synthesize Feasibility Package for Bankability & Capital Raising
+    - name: Problem-Solution Fit & Ideal Customer Profile (ICP)
+      skills:
+      - Define the Hyper-Specific Ideal Customer Profile (I/ICP)
+      - Find and Confirm Urgent Customer Problems
+      - Create a Simple Focused Core Offer
+      - Secure Pre-Launch Commitments & Validate Willingness to Pay
+      - Package Problem-Solution Fit Metrics for Lenders & Investors
+  - name: Business & Legal Architecture
+    sub_competencies:
+    - name: Building a Business Model
+      skills:
+      - Complete the Business Model Canvas & Value Architecture
+      - Engineer Value-Based Pricing Tiers & Unit Economics
+      - Design Frictionless Distribution & Partner Channels
+      - Map Key Resources, COGS, and Cost Structure Limits
+      - Stress-Test the Model for Lender & Investor Bankability
+    - name: Legal, Regulatory, & Business Structure
+      skills:
+      - Select Entity Type & Corporate Infrastructure
+      - Formalize Governance Agreements & IP Assignment
+      - Secure Municipal, State, and Industry Regulatory Approvals
+      - Codify Standard Commercial Contracts & Scope Guards
+      - Build an Organized, Audit-Ready Digital Folder
+    - name: Building a Business Profile
+      skills:
+      - Establish Corporate Contact & Location Infrastructure
+      - Register Corporate Identity Across Credit Reporting Agencies
+      - Optimize Google Business Profile & Digital Directories
+      - Create Professional Company Profiles & Sales Materials
+      - Package Profile Verification for Lenders & Underwriters
+  - name: Financial Modeling & Operational Readiness
+    sub_competencies:
+    - name: Building a Financial Model
+      skills:
+      - Calculate Per-Unit Profit & Profit Margins
+      - Build Fixed Overhead & Personnel Schedules
+      - Construct the Integrated 3-Statement Pro-Forma Model
+      - Run Scenario Stress-Testing & Sensitivity Analysis
+      - Package the Financial Model for Underwriters & Investors
+    - name: Operational & Fulfillment Capacity
+      skills:
+      - Map the Value Stream & Eliminate Manual Bottlenecks
+      - Build Digital Standard Operating Procedures (SOPs)
+      - Establish Dual-Sourcing & Supply Chain Contingency
+      - Implement Quality Assurance (QA) Checkpoints & SLA Tracking
+      - Package Operational Readiness for Bank Underwriting & Scaling
+    - name: Go-To-Market Strategy
+      skills:
+      - Map Buyer's Journey & Channel Selection
+      - Codify the Non-Founder Sales Playbook
+      - Launch Target Marketing & Direct Sales Outreach
+      - Configure CRM Infrastructure & Pipeline Analytics
+      - Package GTM Unit Economics for Lenders & Investors
+  - name: Capital Strategy, Bankability & Launch
+    sub_competencies:
+    - name: Preparing for Equity Raise
+      skills:
+      - Clean Up Corporate Governance & Cap Table Architecture
+      - Build the Dynamic 3-Statement Model & Use-of-Funds Roadmap
+      - Construct the Audit-Ready Virtual Data Room (VDR)
+      - Craft the Investor Pitch Deck & Financial Narrative
+      - Execute Target Investor Mapping & Syndication Strategy
+    - name: Building a Bankable Client & Credit Profile
+      skills:
+      - Establish Bankable Corporate Foundation & Identity
+      - Register Profiles with Business Credit Reporting Agencies
+      - Open Tier-1 Starter Vendor Accounts (Net-30)
+      - Advance to Tier-2 Revolving Business Credit & Fleet Cards
+      - Package Commercial Credit File for Bank Debt & SBA Capital
+    - name: Preparing for Debt Financing
+      skills:
+      - Verify Entity Bankability & Credit Baselines
+      - Build the SBA-Compliant Pro-Forma & DSCR Model
+      - Map Collateral & Identify Capital Injection Sources
+      - Assemble the Complete Bankability Submission Package
+      - Execute Lender Matching & Pitch the Credit Committee
+    - name: Official Market Launch
+      skills:
+      - Execute a Controlled "Soft Launch" (Beta Phase)
+      - Finalize the 72-Hour Go-Live Marketing Campaign
+      - Establish War Room Operations & Real Time Support Triage
+      - Automate Post-Purchase Review Collection & Referral Loops
+      - Conduct Post-Launch Review & Transition to Steady-State Ops
+- id: tier1
+  name: Creating Sustainability
+  tier: 1
+  categories:
+  - name: Internal Foundation
+    sub_competencies:
+    - name: Sound Financial Strategy & Cash Flow
+      skills:
+      - Calculate Per-Unit Profit & Set Minimum Price Limits
+      - Construct the 13-Week Rolling Cash Flow Model
+      - Optimize Working Capital & Cash Conversion Cycle (CCC)
+      - Establish Debt Service Coverage (DSCR) & Bankability Controls
+      - Run Monthly Budget Checks & Financial Stress Test
+    - name: Create and Manage KPIs
+      skills:
+      - Establish the Balanced Operational KPI Scorecard
+      - Assign Single-Point Metric Ownership & Alert Thresholds
+      - Build the Central Executive KPI Dashboard
+      - Institute the Weekly KPI Scorecard Review Cadence
+      - Package KPI Governance for Lenders & Investors
+    - name: Operational Resource Efficiency
+      skills:
+      - Conduct an Operational Resource & Overhead Audit
+      - Implement Workflow Automation & Digital SOPs
+      - Establish Lean Inventory Controls & Scrap Diversion
+      - Negotiate Lean Supplier Terms & Shared Resources
+      - Package Operational Efficiency for Lender & Investor Approval
+  - name: Culture of Innovation and Risk
+    sub_competencies:
+    - name: Culture of Innovation
+      skills:
+      - Establish the Operational "Innovation Pipeline" & Idea Backlog
+      - Empower Teams with Time-Boxed experimentation ("20% Time")
+      - Implement Agile "Feedback-to-Feature" Rapid Sprints
+      - Institutionalize "Psychological Safety" and Smart Failure Analysis
+      - Package Your Innovation Engine for Investors & Lenders
+    - name: Talent Attraction & Retention
+      skills:
+      - Define Role Scorecards & Value-Based Employer Brand
+      - Implement a Rigorous Multi-Stage Selection Pipeline
+      - Deploy Automated 30-60-90 Day Onboarding Pipeline
+      - Construct Competitive Incentive & Growth Architecture
+      - Package Human Capital Strategy for Investors & Lenders
+    - name: Risk Mitigation & Regulatory Compliance
+      skills:
+      - Conduct a Multi-Jurisdictional Compliance Audit
+      - Build an Operational Risk Matrix & Mitigating Plan
+      - Implement Multi-Layer Insurance & Risk Transfer Architecture
+      - Establish Employee Safety, Data Security & Compliance SOPs
+      - Package Compliance Governance for Bank & Investor Approval
+    - name: Fortify Key Relationships
+      skills:
+      - Map the Relationship Ecosystem & Identify Key Stakeholders
+      - Formulate Strategic Co-Selling & Referral Partner Agreement
+      - Launch the Customer Advisory Board (CAB) & VIP Pilot Program
+      - Lock in Preferred Vendor SLAs & Trade Credit Terms
+      - Package Relationship Capital for Lenders & Investors
+  - name: Market Positioning & Revenue Expansion
+    sub_competencies:
+    - name: Brand Differentiation
+      skills:
+      - Conduct White-Space Competitive Mapping & Unique Value Anchor
+      - Build the Value-Based Messaging Matrix & Brand Voice Guidelines
+      - Design Category-Defining Visual Identity Assets
+      - Secure Intellectual Property (IP) & Digital Brand Footprints
+      - Package Brand Differentiation for Lenders & Investors
+    - name: Revenue Growth
+      skills:
+      - Design the Multi-Tier Value-Based Pricing Matrix
+      - Build Post-Purchase Expansion & Upsell Workflows
+      - Formalize Corporate & B2B Volume Package Terms
+      - Institute Sales Velocity Metrics & Pipeline Conversion SOPs
+      - Package Revenue Growth Metrics for Lenders & Investors
+  - name: Capital Access & Long-Term Enterprise Value
+    sub_competencies:
+    - name: Capital Access & Enterprise Value
+      skills:
+      - Design the Blended Launch Capital Stack
+      - Build Transferable IP & Operational SOP Assets
+      - Establish Predictable & Contracted Revenue Streams
+      - Construct the Audit-Ready Virtual Data Room (VDR)
+      - Execute Capital Matchmaking & Debt/Equity Syndication
+- id: tier2
+  name: Manage and Plan Growth
+  tier: 2
+  categories:
+  - name: Strategic Foundation
+    sub_competencies:
+    - name: Align Vision & Strategy
+      skills:
+      - Codify the 3-Year Vision & Core Strategic Pillars
+      - Cascade High-Level Vision Into Quarterly OKRs
+      - Implement Weekly Scorecard & Review Cadence
+      - Establish the Strategic Capital & Resource Filter
+      - Package Strategic Alignment for Investors, Lenders, and Partners
+    - name: Product Market Fit
+      skills:
+      - Conduct an Account Profitability & ICP Retention Audit
+      - Run the "Sean Ellis 40% PMF Survey" & Customer Discovery Interviews
+      - Standardize the Core Offering & Eliminate Non-ICP
+      - Align Sales & Marketing Messaging to the ICP Customization
+      - Package Product Market Fit (PMF) Metrics for Scalable Expansion and Capital Acquisition
+    - name: Scalable Customer Acquisition
+      skills:
+      - Codify the Non-Founder Sales Playbook
+      - Build Dual Outbound & Inbound Lead Engine
+      - Implement Early Qualification & ROI Proposal Frameworks
+      - Deploy CRM Infrastructure & Pipeline Analytics
+      - Package Acquisition Economics for Growth Capital & Scaling
+  - name: Operational and Talent Capacity
+    sub_competencies:
+    - name: Build Performance Capacity
+      skills:
+      - Conduct a Value Stream Audit & Map Operational Bottlenecks
+      - Eliminate Manual Data Hand-Offs & Integrate Tech Workflows
+      - Codify Digital Standard Operating Procedures (SOP) & Quality Gateways
+      - Implement Demand-Driven Capacity Planning & Flexible Resourcing
+      - Package Performance Capacity Proof for Capital Acquisition
+    - name: Human Capital Scalability
+      skills:
+      - Codify Role Competency Scorecards & Structured Hiring Rubrics
+      - Build an Automated 30-60-90 Day Onboarding Engine
+      - Implement an Elastic Workforce (Core-and-Flex Model)
+      - Establish Continuous Performance Feedback & Career Pathways
+      - Package Human Capital Scalability for Investors and Lenders
+    - name: Develop Growth Leadership
+      skills:
+      - Establish the RACI Governance Matrix & Delegation Boundaries
+      - Implement Departmental Scorecards & Weekly Review Rhythms
+      - Upskill Middle Managers with Growth Leadership Training
+      - Align Executive Compensation & Performance Incentives
+      - Package Leadership Autonomy for Investors and Lenders
+  - name: Financial Risk & Resilience
+    sub_competencies:
+    - name: Build and Maintain Working Capital
+      skills:
+      - Audit and Compress the Cash Conversion Cycle (CCC)
+      - Automate Accounts Receivable & Restructure Customer Payment Terms
+      - Negotiate Extended Supplier Terms & Leverage Early-Payment Discounts
+      - Establish a Rolling 12-Month Cash Flow Forecast & Reserve Fund
+      - Package Working Capital Health for Institutional Lenders
+    - name: Build Credit Capacity
+      skills:
+      - Establish Formal Corporate Credit Profiles & Clean Up Financial Statements
+      - Optimize Key Financial Ratios for Commercial Underwriting
+      - Build a Tiered Capital Structure (Tier 1 to Tier 3 Credit)
+      - Proactively Negotiate "Pre-Approved" Credit Lines Before You Need Capital
+      - Package Credit Capacity for Scalable Contract Bidding & Supplier Leverage
+    - name: Enterprise Risk Mitigation
+      skills:
+      - Conduct an Enterprise Risk Audit & Threat Matrix
+      - Implement Cyber Defense & Regulatory Compliance Protocols
+      - Establish Operational & Supply Chain Redundancy
+      - Codify Emergency Response & Crisis Communications SOPs
+      - Package Risk Resilience for Institutional Lenders & Acquirers
+  - name: Strategic Scaling & Valuation Optimization
+    sub_competencies:
+    - name: Develop Market Expansion
+      skills:
+      - Conduct Data-Driven Market Screening & Select Expansion Vectors
+      - Codify the "Market Entry Playbook"
+      - Launch Multi-Channel Local Acquisition & Channel Partnerships
+      - Establish Regional Operations & Local Leadership Governance
+      - Package Market Expansion Proof for Capital Acquisition
+    - name: Grow & Maintain Equity
+      skills:
+      - Transition Transactional Sales into High-Margin Recurring Revenue
+      - Maximize Net Revenue Retention (NRR) & Customer LTV
+      - Utilize Non-Dilutive Capital Facilities for Expansion
+      - Codify Intellectual Property & High-Switching-Cost Moats
+      - Package Enterprise Value Metrics for Debt & Equity Recapitalization
+    - name: Exit & Capital Readiness
+      skills:
+      - Conduct a Sell-Side Quality of Earnings (QofE) & Financial Clean-Up
+      - Establish a Continuous Virtual Data Room (VDR)
+      - Eliminate Key-Person Dependencies & Prove Management Autonomy
+      - Maximize Recurring Revenue & Intellectual Property Moats
+      - Run a Competitive Capital or Exit Process
+    - name: Institutional Governance
+      skills:
+      - Design the Executive BI Dashboard & Leading Indicator Engine
+      - Form a Strategic Advisory Board or Board of Directors
+      - Implement the Structured Governance Meeting Rhythm
+      - Construct an Audit-Ready Virtual Data Room (VDR)
+      - Package Governance Strength for Lenders, Investors, and Partners
+- id: tier3
+  name: Preparing to Scale
+  tier: 3
+  categories:
+  - name: Viability
+    sub_competencies:
+    - name: Scaling Customer Acquisition
+      skills:
+      - Define the Ideal Customer Profile & Refine Messaging
+      - Codify the Non-Founder Sales Playbook
+      - Build & Test Multi-Channel Lead Engines
+      - Optimize Conversion Metrics & CRM Automation
+      - Package Acquisition Scalability for Lenders & Investors
+    - name: Maximizing Financial Performance
+      skills:
+      - Audit Unit Economics & Plug Profit Leaks
+      - Optimize the Working Capital Cycle (AR/AP Management)
+      - Implement Rolling 12-Month Cash Flow Forecasting
+      - Build Real-Time Executive Financial Scorecards
+      - Package Financial Performance for Capital Acquisition & Valuation
+  - name: Capacity
+    sub_competencies:
+    - name: Operational Excellence
+      skills:
+      - Map the Core Value Stream & Eliminate Operational Friction
+      - Codify Tribal Knowledge into Standard Operating Procedures (SOPs)
+      - Automate Systems & Integrate Digital Infrastructure
+      - Implement Delegated Governance & Management Framework
+      - Package Operational Excellence into Market-Facing Advantage
+    - name: Scalable Infrastructure
+      skills:
+      - Audit Current Infrastructure & Identify Capacity Ceilings
+      - Unify Core Digital Architecture via API Integrations
+      - Transition to Cloud-Native and Modular Systems
+      - Standardize Physical & Partner Infrastructure (Supply Chain Elasticity)
+      - Package Infrastructure Excellence as a Competitive Sales Weapon
+    - name: Right-Sizing Workforce
+      skills:
+      - Conduct a Workforce Time Audit & Capacity Analysis
+      - Redesign the Target Operating Model (TOM) Around Core Capabilities
+      - Implement a Fractional & Hybrid Workforce Strategy
+      - Establish Key Performance Indicators (KPIs) & Upskilling Programs
+      - Communicate & Execute Strategic Realignment
+  - name: Risk Mitigation & Governance
+    sub_competencies:
+    - name: Mitigating Risk
+      skills:
+      - Conduct a Comprehensive Risk & Vulnerability Audit
+      - Implement Standardized Governance Controls
+      - Secure Digital Infrastructure & Data Redundancy
+      - Mitigate Financial & Customer Concentration Exposure
+      - Package Risk Mitigation into a Commercial & Investment Weapon
+    - name: Fortifying Supply Chain
+      skills:
+      - Conduct a Vulnerability & Single-Point-of-Failure Audit
+      - Establish a Multi-Sourced Vendor Network (Multiple-Sourcing Strategy)
+      - Implement Dynamic Inventory & Lead-Time Optimization
+      - Institute Vendor Scorecards & Quality Control Service-Level-Agreements
+      - Package Supply Chain Fortification as a Market Advantage
+    - name: Developing High-Performance Leadership
+      skills:
+      - Audit Leadership Capacity & Define the Target Operating Model
+      - Implement RACI Governance & Delegated Decision Authority
+      - Establish a Management Scorecard Cadence ("Winning the Week")
+      - Institute Leadership Training & Management Upskilling
+      - Package Leadership Strength as an Enterprise Valuation Driver
+  - name: Market Dominance
+    sub_competencies:
+    - name: Customer Lifetime Value
+      skills:
+      - Optimize Onboarding & Accelerate Time-to-Value (TTV)
+      - Build Proactive Customer Health Scoring System
+      - Codify Account Expansion & Cross-Sell Pathways
+      - Implement Customer Advocacy & Referral Engines
+      - Package LTV Expansion for Lenders & Investors
+    - name: Creating Market Power
+      skills:
+      - Define and Own a Niche Sub-Category (Category Leadership)
+      - Build High Switching Costs & Operational Integration
+      - Secure Intellectual Property & Exclusive Channel Distribution
+      - Leverage Dominance to Command Supplier & Channel Terms
+      - Package Market Power as a Moat for Lenders & Investors
