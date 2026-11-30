@@ -8,7 +8,16 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from scoring import flatten, level_label, load_framework, rollup, score_table
+from scoring import (
+    flatten,
+    level_label,
+    load_framework,
+    rollup,
+    score_table,
+    skill_definition,
+    skill_name,
+    terms_in,
+)
 
 st.set_page_config(page_title="Advisor Competency Assessment", page_icon="📊", layout="wide")
 
@@ -23,6 +32,16 @@ FRAMEWORK, SKILLS = get_framework()
 SCALE = FRAMEWORK["scale"]
 SCORE_OPTIONS = [s["score"] for s in SCALE]
 SCALE_LABELS = {s["score"]: s["label"] for s in SCALE}
+GLOSSARY = FRAMEWORK.get("glossary", [])
+
+
+def explain(name: str, definition: str) -> str:
+    """Text for the ⓘ/? info icon: plain definition plus any glossary terms used."""
+    parts = [definition] if definition else []
+    terms = terms_in(f"{name} {definition}", GLOSSARY)
+    if terms:
+        parts.append("\n\n".join(f"**{t['term']}** — {t['meaning']}" for t in terms))
+    return "\n\n---\n\n".join(parts) or None
 
 
 # ---------------------------------------------------------------- state helpers
@@ -100,7 +119,7 @@ rated_n, total_n = int(scored["rated"].sum()), len(scored)
 st.progress(rated_n / total_n, text=f"{rated_n} of {total_n} skills rated")
 
 tier_names = [f"Tier {t['tier']}" for t in FRAMEWORK["tiers"]]
-tabs = st.tabs(["📈 Summary"] + tier_names)
+tabs = st.tabs(["📈 Summary"] + tier_names + ["📖 Glossary"])
 
 
 # ---------------------------------------------------------------- tier tabs
@@ -108,6 +127,10 @@ def render_tier(tier: dict):
     tdf = scored[scored["tier_num"] == tier["tier"]]
     t_pts, t_max = int(tdf["points"].sum()), len(tdf) * 4
     st.subheader(f"Tier {tier['tier']}: {tier['name']}")
+    if tier.get("description"):
+        st.caption(tier["description"])
+    st.caption("💡 Click **ℹ️ What does this mean?** in each section, or the **?** next to any "
+               "skill, to see a plain-language explanation.")
     c1, c2, c3 = st.columns(3)
     c1.metric("Tier total", f"{t_pts} / {t_max}")
     c2.metric("Percent", f"{t_pts / t_max:.0%}")
@@ -121,20 +144,45 @@ def render_tier(tier: dict):
             s_pts, s_max = int(sdf["points"].sum()), len(sdf) * 4
             done = "✅" if sdf["rated"].all() else f"{int(sdf['rated'].sum())}/{len(sdf)} rated"
             with st.expander(f"{sub['name']}  —  **{s_pts} / {s_max}**  ·  {done}"):
+                if sub.get("definition"):
+                    with st.popover("ℹ️ What does this mean?"):
+                        st.markdown(f"**{sub['name']}**")
+                        st.markdown(f"**What it is:** {sub['definition']}")
+                        if sub.get("why_it_matters"):
+                            st.markdown(f"**Why it matters:** {sub['why_it_matters']}")
+                        terms = terms_in(
+                            " ".join([sub["name"], sub["definition"]]
+                                     + [skill_name(k) for k in sub["skills"]]), GLOSSARY)
+                        if terms:
+                            st.markdown("**Terms you'll see here:**\n\n" + "\n".join(
+                                f"- **{t['term']}** — {t['meaning']}" for t in terms))
                 for ki, skill in enumerate(sub["skills"]):
                     key = f"{tier['id']}|{ci}|{si}|{ki}"
                     st.radio(
-                        skill,
+                        skill_name(skill),
                         SCORE_OPTIONS,
                         key=key,
                         horizontal=True,
-                        help=" · ".join(f"{k} = {v}" for k, v in SCALE_LABELS.items()),
+                        help=explain(skill_name(skill), skill_definition(skill)),
                     )
 
 
-for tab, tier in zip(tabs[1:], FRAMEWORK["tiers"]):
+for tab, tier in zip(tabs[1:-1], FRAMEWORK["tiers"]):
     with tab:
         render_tier(tier)
+
+
+# ---------------------------------------------------------------- glossary tab
+with tabs[-1]:
+    st.subheader("Glossary")
+    st.caption("Plain-language meanings of the terms and abbreviations used in this assessment.")
+    q = st.text_input("Search", placeholder="e.g. DSCR, cash, customer", key="glossary_q")
+    hits = [g for g in GLOSSARY
+            if not q or q.lower() in g["term"].lower() or q.lower() in g["meaning"].lower()]
+    if not hits:
+        st.info("No matching terms.")
+    for g in hits:
+        st.markdown(f"**{g['term']}** — {g['meaning']}")
 
 
 # ---------------------------------------------------------------- summary tab

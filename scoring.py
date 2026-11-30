@@ -10,6 +10,7 @@ you can see how complete an assessment is.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -29,6 +30,27 @@ def skill_key(tier_id: str, cat_i: int, sub_i: int, skill_i: int) -> str:
     return f"{tier_id}|{cat_i}|{sub_i}|{skill_i}"
 
 
+def skill_name(skill) -> str:
+    """Skills may be plain strings or {name, definition} dicts."""
+    return skill["name"] if isinstance(skill, dict) else skill
+
+
+def skill_definition(skill) -> str:
+    return skill.get("definition", "") if isinstance(skill, dict) else ""
+
+
+def terms_in(text: str, glossary: list[dict]) -> list[dict]:
+    """Glossary entries whose term (or its abbreviation) appears in the text."""
+    found = []
+    for g in glossary:
+        for part in re.split(r"\s*/\s*|\s*\(|\)", g["term"]):
+            part = part.strip()
+            if len(part) >= 2 and re.search(rf"(?<![A-Za-z]){re.escape(part)}(?![A-Za-z])", text):
+                found.append(g)
+                break
+    return found
+
+
 def flatten(framework: dict) -> pd.DataFrame:
     """One row per skill, with its place in the hierarchy."""
     rows = []
@@ -36,6 +58,7 @@ def flatten(framework: dict) -> pd.DataFrame:
         for ci, cat in enumerate(tier["categories"]):
             for si, sub in enumerate(cat["sub_competencies"]):
                 for ki, skill in enumerate(sub["skills"]):
+                    skill = skill_name(skill)
                     rows.append(
                         {
                             "key": skill_key(tier["id"], ci, si, ki),

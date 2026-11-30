@@ -35,8 +35,13 @@ partial assessment isn't mistaken for a low one.
 
 All tiers, categories, sub-competencies and skills live in
 [`data/competencies.yaml`](data/competencies.yaml). Edit wording, add or
-remove skills there — no code changes needed. The rating scale labels are at
-the top of the same file.
+remove skills there — no code changes needed. The same file holds:
+
+- `definition` and `why_it_matters` for each sub-competency (shown under **ℹ️ What does this mean?**)
+- a `definition` for each skill (shown when you hover or tap the **?** next to it)
+- a `description` for each tier
+- the `glossary` (the **📖 Glossary** tab; terms are also matched automatically and shown next to skills that use them)
+- the rating scale labels
 
 > Changing the order of items changes their saved keys, so CSVs exported
 > before a reorder may not reload perfectly.
