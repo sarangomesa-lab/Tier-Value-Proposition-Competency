@@ -39,6 +39,10 @@ def skill_definition(skill) -> str:
     return skill.get("definition", "") if isinstance(skill, dict) else ""
 
 
+def skill_example(skill) -> str:
+    return skill.get("example", "") if isinstance(skill, dict) else ""
+
+
 def terms_in(text: str, glossary: list[dict]) -> list[dict]:
     """Glossary entries whose term (or its abbreviation) appears in the text."""
     found = []

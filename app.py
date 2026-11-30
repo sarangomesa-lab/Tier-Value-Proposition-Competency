@@ -9,12 +9,14 @@ import plotly.express as px
 import streamlit as st
 
 from scoring import (
+    DATA_FILE,
     flatten,
     level_label,
     load_framework,
     rollup,
     score_table,
     skill_definition,
+    skill_example,
     skill_name,
     terms_in,
 )
@@ -23,25 +25,33 @@ st.set_page_config(page_title="Advisor Competency Assessment", page_icon="📊",
 
 
 @st.cache_data
-def get_framework():
+def get_framework(_mtime: float):
+    """Cached, but re-read automatically whenever competencies.yaml changes."""
     fw = load_framework()
     return fw, flatten(fw)
 
 
-FRAMEWORK, SKILLS = get_framework()
+FRAMEWORK, SKILLS = get_framework(DATA_FILE.stat().st_mtime)
 SCALE = FRAMEWORK["scale"]
 SCORE_OPTIONS = [s["score"] for s in SCALE]
 SCALE_LABELS = {s["score"]: s["label"] for s in SCALE}
 GLOSSARY = FRAMEWORK.get("glossary", [])
 
 
-def explain(name: str, definition: str) -> str:
-    """Text for the ⓘ/? info icon: plain definition plus any glossary terms used."""
+def md(text: str) -> str:
+    """Escape $ so Streamlit doesn't render dollar amounts as math."""
+    return text.replace("$", "\\$")
+
+
+def explain(name: str, definition: str, example: str = "") -> str:
+    """Text for the ? info icon: plain definition, an example, and any glossary terms used."""
     parts = [definition] if definition else []
+    if example:
+        parts.append(f"**Example:** {example}")
     terms = terms_in(f"{name} {definition}", GLOSSARY)
     if terms:
         parts.append("\n\n".join(f"**{t['term']}** — {t['meaning']}" for t in terms))
-    return "\n\n---\n\n".join(parts) or None
+    return md("\n\n---\n\n".join(parts)) or None
 
 
 # ---------------------------------------------------------------- state helpers
@@ -147,9 +157,9 @@ def render_tier(tier: dict):
                 if sub.get("definition"):
                     with st.popover("ℹ️ What does this mean?"):
                         st.markdown(f"**{sub['name']}**")
-                        st.markdown(f"**What it is:** {sub['definition']}")
+                        st.markdown(md(f"**What it is:** {sub['definition']}"))
                         if sub.get("why_it_matters"):
-                            st.markdown(f"**Why it matters:** {sub['why_it_matters']}")
+                            st.markdown(md(f"**Why it matters:** {sub['why_it_matters']}"))
                         terms = terms_in(
                             " ".join([sub["name"], sub["definition"]]
                                      + [skill_name(k) for k in sub["skills"]]), GLOSSARY)
@@ -163,7 +173,7 @@ def render_tier(tier: dict):
                         SCORE_OPTIONS,
                         key=key,
                         horizontal=True,
-                        help=explain(skill_name(skill), skill_definition(skill)),
+                        help=explain(skill_name(skill), skill_definition(skill), skill_example(skill)),
                     )
 
 
@@ -182,7 +192,7 @@ with tabs[-1]:
     if not hits:
         st.info("No matching terms.")
     for g in hits:
-        st.markdown(f"**{g['term']}** — {g['meaning']}")
+        st.markdown(md(f"**{g['term']}** — {g['meaning']}"))
 
 
 # ---------------------------------------------------------------- summary tab
