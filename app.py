@@ -126,8 +126,28 @@ h1, h2, h3, h4 {{ color: {NAVY}; letter-spacing: -0.01em; }}
 .cat-head .b {{ flex: 1; }}
 .cat-head .n {{ color: #66738A; font-size: .85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }}
 
-.hint {{ background: #F1F5FB; border: 1px dashed #C9D4E5; color: #44516A; border-radius: 12px;
-  padding: 10px 14px; font-size: .88rem; margin: 14px 0 4px 0; }}
+.callout {{ display:flex; gap: 16px; align-items:flex-start; border-radius: 14px; padding: 18px 22px;
+  margin: 16px 0 6px 0; }}
+.callout.how {{ background: #E3F3F4; border: 2px solid #9FD3D6; border-left: 8px solid #1E7C86;
+  box-shadow: 0 4px 14px rgba(30,124,134,.12); }}
+.callout .ic, .callout-inner .ic {{ font-size: 1.7rem; line-height: 1; flex: none; margin-top: 2px; }}
+.callout .ttl {{ font-weight: 800; font-size: 1.12rem; color: #0F5560; margin-bottom: 6px; }}
+.callout ol {{ margin: 0; padding-left: 1.2rem; color: #1F3B45; font-size: 1rem; }}
+.callout li {{ margin: 4px 0; }}
+.callout .pill {{ display:inline-block; background:#fff; border:1px solid #9FD3D6; border-radius: 8px;
+  padding: 0 8px; font-weight: 600; font-size: .92rem; }}
+
+[class*="st-key-savebox_"] {{ background: #FFF5E1; border: 2px solid #F2C46D; border-left: 8px solid #D98E1E;
+  border-radius: 14px; padding: 18px 22px 20px 22px; box-shadow: 0 4px 16px rgba(217,142,30,.16); }}
+.callout-inner {{ display:flex; gap: 16px; align-items:flex-start; margin-bottom: 12px; }}
+.callout-inner .ttl {{ font-weight: 800; font-size: 1.15rem; color: #8A4B06; margin-bottom: 4px; }}
+.callout-inner .txt {{ color: #5C3B12; font-size: 1rem; line-height: 1.55; }}
+[class*="st-key-savebox_"] [data-testid="stDownloadButton"] button {{ min-height: 48px; font-size: 1rem;
+  font-weight: 700; border-radius: 12px; }}
+[class*="st-key-savebox_"] [data-testid="stDownloadButton"] button[kind="secondary"] {{
+  background: #fff; border: 2px solid #D98E1E; color: #8A4B06; }}
+[class*="st-key-savebox_"] [data-testid="stDownloadButton"] button[kind="primary"] {{
+  background: #D98E1E; border-color: #D98E1E; color: #fff; }}
 
 [data-testid="stExpander"] details {{ border-radius: 14px; border: 1px solid #E5E9F0; background: #fff;
   box-shadow: 0 1px 6px rgba(20,35,63,.04); }}
@@ -260,6 +280,53 @@ tier_names = [f"Tier {t['tier']}" for t in FRAMEWORK["tiers"]]
 tabs = st.tabs(["📈 Summary"] + tier_names + ["📖 Glossary"])
 
 
+# ---------------------------------------------------------------- saving
+def export_frame() -> tuple[pd.DataFrame, str]:
+    name = st.session_state.get("advisor_name") or "advisor"
+    adate = st.session_state.get("assessment_date") or date.today()
+    export = scored[["key", "tier", "category", "sub_competency", "skill", "score"]].copy()
+    export.insert(0, "assessment_date", adate)
+    export.insert(0, "advisor_name", name)
+    return export, f"competency_{name.replace(' ', '_')}_{adate}"
+
+
+def excel_bytes(export: pd.DataFrame) -> bytes:
+    buf = io.BytesIO()
+    with pd.ExcelWriter(buf, engine="openpyxl") as xw:
+        rollup(scored, ["tier"]).to_excel(xw, sheet_name="Tier Summary", index=False)
+        rollup(scored, ["tier", "category"]).to_excel(xw, sheet_name="Categories", index=False)
+        rollup(scored, ["tier", "category", "sub_competency"]).to_excel(
+            xw, sheet_name="Sub-competencies", index=False)
+        export.drop(columns="key").to_excel(xw, sheet_name="Skill Ratings", index=False)
+    return buf.getvalue()
+
+
+def save_box(key: str, full: bool):
+    """Amber warning panel with the download buttons."""
+    export, fname = export_frame()
+    with st.container(key=f"savebox_{key}"):
+        progress = (f"<br>You have rated <b>{rated_n} of {total_n}</b> skills so far."
+                    if rated_n else "")
+        st.markdown(
+            '<div class="callout-inner"><div class="ic">⚠️</div><div>'
+            '<div class="ttl">Your answers are NOT saved automatically</div>'
+            '<div class="txt">If you close or refresh this page, your ratings will be lost. '
+            '<b>Download the CSV before you leave.</b> Next time, upload it under '
+            '<b>📂 Resume a saved assessment</b> in the left sidebar to pick up where you left off.'
+            f'{progress}</div></div></div>', unsafe_allow_html=True)
+        if full:
+            d1, d2 = st.columns(2)
+            d1.download_button("💾 Download CSV (to resume later)", export.to_csv(index=False),
+                               f"{fname}.csv", "text/csv", width="stretch", type="primary",
+                               key=f"csv_{key}")
+            d2.download_button("📊 Download Excel report", excel_bytes(export), f"{fname}.xlsx",
+                               "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                               width="stretch", key=f"xlsx_{key}")
+        else:
+            st.download_button("💾 Download CSV to save my progress", export.to_csv(index=False),
+                               f"{fname}.csv", "text/csv", type="primary", key=f"csv_{key}")
+
+
 # ---------------------------------------------------------------- tier tabs
 def render_tier(tier: dict):
     color = tier_color(tier["tier"])
@@ -280,8 +347,18 @@ def render_tier(tier: dict):
         {bar(t_pts / t_max * 100, color, 10)}
       </div>
     </div>
-    <div class="hint">💡 Open a topic and click <b>ℹ️ What does this mean?</b> for a plain-language
-      explanation, or hover / tap the <b>?</b> next to a skill to see what it means with an example.</div>
+    <div class="callout how">
+      <div class="ic">💡</div>
+      <div>
+        <div class="ttl">How to fill this in</div>
+        <ol>
+          <li><b>Click a topic</b> below to open it.</li>
+          <li>Not sure what the topic means? Click <span class="pill">ℹ️ What does this mean?</span></li>
+          <li>Hover over or tap the <span class="pill">?</span> next to any skill to see what it means, with an example.</li>
+          <li>Pick a rating from <b>0 · New to me</b> to <b>4 · Can teach</b>.</li>
+        </ol>
+      </div>
+    </div>
     """, unsafe_allow_html=True)
 
     for ci, cat in enumerate(tier["categories"]):
@@ -328,6 +405,8 @@ def render_tier(tier: dict):
 for tab, tier in zip(tabs[1:-1], FRAMEWORK["tiers"]):
     with tab:
         render_tier(tier)
+        st.write("")
+        save_box(tier["id"], full=False)
 
 
 # ---------------------------------------------------------------- glossary tab
@@ -426,28 +505,4 @@ with tabs[0]:
 
     # ---- export
     st.write("")
-    with st.container(border=True):
-        st.markdown('<div class="section-title">💾 Save your results</div>', unsafe_allow_html=True)
-        st.caption("The app doesn't store data between visits — download your results, "
-                   "and upload the CSV in the sidebar to pick up where you left off.")
-        name = st.session_state.get("advisor_name") or "advisor"
-        adate = st.session_state.get("assessment_date") or date.today()
-        export = scored[["key", "tier", "category", "sub_competency", "skill", "score"]].copy()
-        export.insert(0, "assessment_date", adate)
-        export.insert(0, "advisor_name", name)
-        fname = f"competency_{name.replace(' ', '_')}_{adate}"
-
-        d1, d2 = st.columns(2)
-        d1.download_button("⬇️ Download CSV (to resume later)", export.to_csv(index=False),
-                           f"{fname}.csv", "text/csv", width="stretch")
-
-        buf = io.BytesIO()
-        with pd.ExcelWriter(buf, engine="openpyxl") as xw:
-            rollup(scored, ["tier"]).to_excel(xw, sheet_name="Tier Summary", index=False)
-            rollup(scored, ["tier", "category"]).to_excel(xw, sheet_name="Categories", index=False)
-            rollup(scored, ["tier", "category", "sub_competency"]).to_excel(
-                xw, sheet_name="Sub-competencies", index=False)
-            export.drop(columns="key").to_excel(xw, sheet_name="Skill Ratings", index=False)
-        d2.download_button("⬇️ Download Excel report", buf.getvalue(), f"{fname}.xlsx",
-                           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                           width="stretch", type="primary")
+    save_box("summary", full=True)
