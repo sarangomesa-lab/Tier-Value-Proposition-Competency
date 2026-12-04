@@ -192,6 +192,18 @@ def load_scores_from_csv(file) -> int:
     return loaded
 
 
+def on_resume_upload():
+    """Runs before the page is drawn, so it may set the name, date and ratings."""
+    file = st.session_state.get("resume_csv")
+    if file is None:
+        return
+    try:
+        n = load_scores_from_csv(file)
+        st.session_state["_upload_msg"] = ("ok", f"Loaded {n} ratings.")
+    except Exception as e:  # noqa: BLE001
+        st.session_state["_upload_msg"] = ("err", f"Couldn't load that file: {e}")
+
+
 def reset_scores():
     for k in SKILLS["key"]:
         st.session_state[k] = None
@@ -211,15 +223,11 @@ with st.sidebar:
 
     st.divider()
     st.markdown("### 📂 Resume a saved assessment")
-    uploaded = st.file_uploader("Upload a CSV you exported earlier", type="csv")
-    if uploaded is not None and st.session_state.get("_last_upload") != uploaded.file_id:
-        try:
-            n = load_scores_from_csv(uploaded)
-            st.session_state["_last_upload"] = uploaded.file_id
-            st.success(f"Loaded {n} ratings.")
-            st.rerun()
-        except Exception as e:  # noqa: BLE001
-            st.error(str(e))
+    st.file_uploader("Upload a CSV you exported earlier", type="csv",
+                     key="resume_csv", on_change=on_resume_upload)
+    msg = st.session_state.pop("_upload_msg", None)
+    if msg:
+        (st.success if msg[0] == "ok" else st.error)(msg[1])
 
     st.divider()
     if st.button("Clear all ratings", type="secondary", width="stretch"):
@@ -359,7 +367,7 @@ with tabs[0]:
     for col, row in zip(cols, tiers_roll.itertuples()):
         color = tier_color(row.tier_num)
         name = row.tier.split(": ", 1)[-1]
-        level = level_label(row.avg_score, SCALE) if row.rated else "Not started"
+        level = level_label(row.points / row.rated, SCALE) if row.rated else "Not started"
         col.markdown(f"""
         <div class="card tier-card" style="--c:{color}">
           <div class="label">Tier {row.tier_num}</div>
